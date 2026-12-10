@@ -458,7 +458,13 @@ ul { margin: 0; padding: 0; list-style: none; }
   .overview-grid { grid-template-columns: 1fr; row-gap: 32px; }
   .steps { grid-template-columns: 1fr; }
   .form-block { padding: 32px 20px; }
-  .footer__top { gap: 28px; }
+  .footer { padding: 28px 0 16px; }
+  .footer__top { gap: 20px 32px; margin-bottom: 18px; }
+  .footer__brand .brand__mark { width: 32px; height: 32px; }
+  .footer__tagline { margin-top: 6px; }
+  .footer__col h4 { margin-bottom: 8px; }
+  .footer__col ul { gap: 6px; }
+  .footer__bottom { padding-top: 14px; gap: 4px; font-size: 11.5px; }
   .sticky-cta { display: block; }
   .brand__word { font-size: 15px; }
   .hero { padding: 20px 0 48px; }
