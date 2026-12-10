@@ -434,7 +434,8 @@ ul { margin: 0; padding: 0; list-style: none; }
     flex-direction: column;
   }
   .hero__title-wrap { order: 1; }
-  .hero__media { order: 2; max-width: 260px; margin: 20px auto; }
+  .hero__media { order: 2; max-width: 100%; margin: 16px 0; }
+  .hero__photo { aspect-ratio: 16/9; }
   .hero__text { order: 3; }
 }
 
@@ -447,7 +448,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   .sticky-cta { display: block; }
   .brand__word { font-size: 15px; }
   .hero { padding: 36px 0 56px; }
-  .hero__media { max-width: 200px; }
+  .hero__media { margin: 10px 0; }
+  .hero__photo { aspect-ratio: 2/1; }
 }
 
 @media (max-width: 380px) {
