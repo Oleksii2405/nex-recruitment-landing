@@ -435,11 +435,17 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero__grid {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
-  .hero__title-wrap { order: 1; }
-  .hero__media { order: 2; max-width: 100%; margin: 16px 0; }
+  .hero__title-wrap { order: 1; width: 100%; }
+  .hero__media { order: 2; width: 100%; max-width: 100%; margin: 16px 0; }
   .hero__photo { aspect-ratio: 16/9; }
-  .hero__text { order: 3; }
+  .hero__text { order: 3; width: 100%; display: flex; flex-direction: column; align-items: center; }
+  .hero__desc { max-width: 500px; margin-left: auto; margin-right: auto; }
+  .hero__perks { align-items: center; }
+  .hero__perks li { justify-content: center; }
+  .hero__cta { align-items: center; }
 }
 
 @media (max-width: 640px) {
