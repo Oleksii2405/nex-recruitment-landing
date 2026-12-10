@@ -58,12 +58,12 @@ function formatKyivDateTime(isoString) {
 function buildTelegramMessage(lead) {
   var dt = formatKyivDateTime(lead.timestamp || new Date().toISOString());
   var lines = [
-    '<b>Нова заявка — Nex Recruitment</b>',
+    '📞 <b>Нова заявка — Nex Recruitment</b>',
     '',
-    `Ім'я: ${escapeHtml(lead.name || '-')}`,
-    `Телефон: ${escapeHtml(lead.phone || '-')}`,
     `Дата: ${escapeHtml(dt.date)}`,
     `Час: ${escapeHtml(dt.time)}`,
+    `Ім'я: ${escapeHtml(lead.name || '-')}`,
+    `Телефон: ${escapeHtml(lead.phone || '-')}`,
   ];
   return lines.join('\n');
 }
