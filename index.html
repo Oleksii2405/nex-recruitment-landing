@@ -63,8 +63,22 @@
     <div class="blob blob--navy" style="width:300px;height:300px;bottom:-140px;left:-80px;opacity:0.18;"></div>
   </div>
   <div class="container hero__grid">
-    <div class="hero__text" data-animate>
+    <div class="hero__title-wrap" data-animate>
       <h1 class="hero__title">Твоя нова кар'єра починається тут</h1>
+    </div>
+
+    <div class="hero__media" data-animate>
+      <div class="hero__photo-frame">
+        <img
+          src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=900&q=80"
+          alt="Тимчасове ілюстративне фото: сучасний світлий офіс (замінити на реальне фото перед запуском реклами)"
+          class="hero__photo"
+          loading="eager"
+          width="900" height="1125">
+      </div>
+    </div>
+
+    <div class="hero__text" data-animate>
       <span class="hero__role">Менеджер з клієнтської підтримки (чат)</span>
       <p class="hero__desc">Долучайся до команди та розвивайся у сфері клієнтської комунікації. Розглядаємо кандидатів без попереднього досвіду роботи.</p>
 
@@ -92,23 +106,6 @@
       <div class="hero__cta">
         <button class="btn btn--primary btn--lg js-scroll-to-form">Залишити заявку</button>
         <a href="#overview" class="link-arrow js-scroll-link">Детальніше про вакансію ↓</a>
-      </div>
-    </div>
-
-    <div class="hero__media" data-animate>
-      <div class="hero__photo-frame">
-        <img
-          src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=900&q=80"
-          alt="Тимчасове ілюстративне фото: сучасний світлий офіс (замінити на реальне фото перед запуском реклами)"
-          class="hero__photo"
-          loading="eager"
-          width="900" height="1125">
-      </div>
-      <div class="hero__badge">
-        <span class="hero__badge-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        </span>
-        Робота у форматі чату
       </div>
     </div>
   </div>
@@ -183,38 +180,6 @@
   </div>
 </section>
 
-<!-- ===================== BLOCK 10 — FAQ ===================== -->
-<section class="section section--light" id="faq" data-animate>
-  <div class="container">
-    <div class="section__head center">
-      <h2 class="section__title">Поширені запитання</h2>
-    </div>
-    <div class="faq">
-      <div class="faq__item">
-        <button class="faq__question" aria-expanded="false">
-          Чи потрібен досвід роботи?
-          <span class="faq__icon" aria-hidden="true">+</span>
-        </button>
-        <div class="faq__answer"><p>Ні, розглядаємо кандидатів без попереднього досвіду. Перед початком роботи передбачене навчання.</p></div>
-      </div>
-      <div class="faq__item">
-        <button class="faq__question" aria-expanded="false">
-          У яких країнах доступна вакансія, і як щодо проживання?
-          <span class="faq__icon" aria-hidden="true">+</span>
-        </button>
-        <div class="faq__answer"><p>Актуальні країни, міста та умови проживання й переїзду рекрутер озвучує персонально під час спілкування — до початку працевлаштування все погоджується письмово.</p></div>
-      </div>
-      <div class="faq__item">
-        <button class="faq__question" aria-expanded="false">
-          Як дізнатися більше про оплату?
-          <span class="faq__icon" aria-hidden="true">+</span>
-        </button>
-        <div class="faq__answer"><p>Рекрутер надасть інформацію про фіксовану ставку, бонусну систему та умови виплат.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ===================== BLOCK 11 — ФОРМА ЗАЯВКИ ===================== -->
 <section class="section" id="form" data-animate>
   <div class="container">
@@ -240,11 +205,6 @@
               <input type="tel" id="phone" name="phone" placeholder="+380 XX XXX XX XX" autocomplete="tel" inputmode="tel">
               <div class="field__error" id="phone-error"></div>
             </div>
-            <div class="field field--checkbox">
-              <input type="checkbox" id="consent" name="consent">
-              <label for="consent">Я погоджуюся на обробку персональних даних відповідно до <a href="privacy-policy.html" target="_blank" rel="noopener">політики конфіденційності</a>.</label>
-            </div>
-            <div class="field__error" id="consent-error"></div>
             <button type="submit" class="btn btn--primary btn--block btn--lg" id="submit-btn">Залишити заявку</button>
             <p class="form__note">Заповнення форми не зобов'язує тебе погоджуватися на працевлаштування.</p>
             <div class="form__result" id="form-result" role="status" aria-live="polite"></div>

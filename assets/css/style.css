@@ -198,11 +198,16 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero__grid {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
-  gap: 48px;
+  grid-template-areas:
+    "title media"
+    "text  media";
+  column-gap: 48px;
+  row-gap: 12px;
   align-items: center;
   position: relative;
   z-index: 1;
 }
+.hero__title-wrap { grid-area: title; }
 .hero__title { font-size: clamp(32px, 4.6vw, 54px); }
 .hero__role {
   display: inline-block;
@@ -240,7 +245,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   box-shadow: var(--shadow-softer);
 }
 .hero__cta { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-.hero__media { position: relative; }
+.hero__media { position: relative; grid-area: media; }
 .hero__photo-frame {
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -248,32 +253,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   position: relative;
 }
 .hero__photo { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4/5; }
-.hero__badge {
-  position: absolute;
-  bottom: -18px;
-  left: -18px;
-  background: var(--c-white);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-soft);
-  padding: 14px 18px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-head);
-  font-weight: 800;
-  color: var(--c-text);
-  font-size: 14px;
-}
-.hero__badge-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: var(--c-bg-light);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--c-blue-deep);
-}
+.hero__text { grid-area: text; }
 
 /* ===== Overview (обов'язки + умови + вимоги в одному компактному блоці) ===== */
 .overview-grid {
@@ -323,47 +303,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .step h3 { font-size: 17px; margin-bottom: 8px; }
 .step p { font-size: 14px; margin-bottom: 0; }
 
-/* ===== FAQ ===== */
-.faq { max-width: 780px; margin: 0 auto; }
-.faq__item {
-  border-bottom: 1px solid var(--c-border);
-}
-.faq__question {
-  width: 100%;
-  text-align: left;
-  background: none;
-  border: none;
-  padding: 22px 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  font-family: var(--font-head);
-  font-weight: 700;
-  font-size: 16px;
-  color: var(--c-text);
-  cursor: pointer;
-}
-.faq__icon {
-  flex-shrink: 0;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--c-bg-light);
-  color: var(--c-navy);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.25s ease;
-}
-.faq__question[aria-expanded="true"] .faq__icon { transform: rotate(45deg); background: var(--c-navy); color: var(--c-white); }
-.faq__answer {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease;
-}
-.faq__answer p { padding-bottom: 20px; font-size: 15px; margin: 0; }
-
 /* ===== Form ===== */
 .form-block {
   background: var(--c-bg-light);
@@ -403,9 +342,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .field input:focus { outline: none; border-color: var(--c-blue); }
 .field input.is-invalid { border-color: #D64545; }
 .field__error { color: #D64545; font-size: 13px; margin-top: 6px; min-height: 16px; }
-.field--checkbox { display: flex; align-items: flex-start; gap: 10px; }
-.field--checkbox input { margin-top: 3px; }
-.field--checkbox label { font-weight: 400; font-size: 13.5px; color: var(--c-text-soft); margin-bottom: 0; }
 .form__note { font-size: 13px; color: var(--c-text-faint); margin: 14px 0 0; text-align: center; }
 .form__result { margin-top: 16px; font-family: var(--font-head); font-weight: 700; font-size: 14px; min-height: 18px; }
 .form__result.is-success { color: #1E8A5F; }
@@ -493,8 +429,13 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 @media (max-width: 860px) {
-  .hero__grid { grid-template-columns: 1fr; }
-  .hero__media { max-width: 420px; margin: 32px auto 0; }
+  .hero__grid {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero__title-wrap { order: 1; }
+  .hero__media { order: 2; max-width: 260px; margin: 20px auto; }
+  .hero__text { order: 3; }
 }
 
 @media (max-width: 640px) {
@@ -506,6 +447,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .sticky-cta { display: block; }
   .brand__word { font-size: 15px; }
   .hero { padding: 36px 0 56px; }
+  .hero__media { max-width: 200px; }
 }
 
 @media (max-width: 380px) {

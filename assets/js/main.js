@@ -84,26 +84,6 @@
   });
 
   /* =========================================================
-     FAQ АКОРДЕОН
-  ========================================================= */
-  document.querySelectorAll('.faq__question').forEach(function (btn) {
-    var answer = btn.nextElementSibling;
-    btn.addEventListener('click', function () {
-      var isOpen = btn.getAttribute('aria-expanded') === 'true';
-
-      document.querySelectorAll('.faq__question').forEach(function (other) {
-        if (other !== btn) {
-          other.setAttribute('aria-expanded', 'false');
-          other.nextElementSibling.style.maxHeight = null;
-        }
-      });
-
-      btn.setAttribute('aria-expanded', String(!isOpen));
-      answer.style.maxHeight = isOpen ? null : answer.scrollHeight + 'px';
-    });
-  });
-
-  /* =========================================================
      МІЖНАРОДНИЙ ФОРМАТ ТЕЛЕФОНУ
      Дозволяємо + та цифри, вільний формат (не лише UA),
      бо вакансія передбачає кандидатів з різних країн.
@@ -139,7 +119,6 @@
   ========================================================= */
   var form = document.getElementById('lead-form');
   var nameInput = document.getElementById('name');
-  var consentInput = document.getElementById('consent');
   var submitBtn = document.getElementById('submit-btn');
   var resultBox = document.getElementById('form-result');
   var isSubmitting = false;
@@ -174,14 +153,6 @@
       valid = false;
     } else {
       showFieldError(phoneInput, 'phone-error', '');
-    }
-
-    var consentError = document.getElementById('consent-error');
-    if (!consentInput.checked) {
-      consentError.textContent = 'Потрібна згода на обробку персональних даних';
-      valid = false;
-    } else {
-      consentError.textContent = '';
     }
 
     return valid;
