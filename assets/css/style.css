@@ -450,6 +450,9 @@ ul { margin: 0; padding: 0; list-style: none; }
   .check-list { align-items: center; }
   .check-list li { justify-content: center; }
   .step { text-align: center; }
+  .form-block__grid > div:first-child { text-align: center; }
+  .eyebrow { justify-content: center; }
+  .eyebrow::before { display: none; }
 }
 
 @media (max-width: 640px) {
