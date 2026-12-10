@@ -98,7 +98,9 @@
 
   if (phoneInput) {
     phoneInput.addEventListener('focus', function () {
-      if (!phoneInput.value) phoneInput.value = '+';
+      if (!phoneInput.value) phoneInput.value = '+380 ';
+      var len = phoneInput.value.length;
+      phoneInput.setSelectionRange(len, len);
     });
     phoneInput.addEventListener('input', function () {
       var cursorAtEnd = phoneInput.selectionStart === phoneInput.value.length;
