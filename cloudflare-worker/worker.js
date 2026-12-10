@@ -44,13 +44,26 @@ function isValidPhone(value) {
   return digits.length >= 8 && digits.length <= 15;
 }
 
+function formatKyivDateTime(isoString) {
+  var d = new Date(isoString);
+  var date = d.toLocaleDateString('uk-UA', {
+    timeZone: 'Europe/Kyiv', day: '2-digit', month: '2-digit', year: 'numeric',
+  });
+  var time = d.toLocaleTimeString('uk-UA', {
+    timeZone: 'Europe/Kyiv', hour: '2-digit', minute: '2-digit',
+  });
+  return { date: date, time: time };
+}
+
 function buildTelegramMessage(lead) {
+  var dt = formatKyivDateTime(lead.timestamp || new Date().toISOString());
   var lines = [
     '<b>Нова заявка — Nex Recruitment</b>',
     '',
     `Ім'я: ${escapeHtml(lead.name || '-')}`,
     `Телефон: ${escapeHtml(lead.phone || '-')}`,
-    `Час: ${escapeHtml(lead.timestamp || new Date().toISOString())}`,
+    `Дата: ${escapeHtml(dt.date)}`,
+    `Час: ${escapeHtml(dt.time)}`,
   ];
   return lines.join('\n');
 }
