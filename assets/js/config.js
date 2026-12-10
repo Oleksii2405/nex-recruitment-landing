@@ -20,7 +20,7 @@ window.NEX_CONFIG = {
   privacyPolicyUrl: 'privacy-policy.html',
 
   // --- Форма / інтеграції (TODO: підставити реальні значення перед запуском) ---
-  leadEndpoint: 'https://nex-lead.TODO.workers.dev/',
+  leadEndpoint: 'https://nex-recruitment-lead.grozalesha078.workers.dev/',
   metaPixelId: '1882607899434613',
 
   // --- Регіон вакансії ---
