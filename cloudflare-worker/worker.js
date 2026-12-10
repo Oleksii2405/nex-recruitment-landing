@@ -5,7 +5,10 @@
  * Секрети (НІКОЛИ не в клієнтському коді, лише через `wrangler secret put` /
  * вкладку Settings → Variables у дашборді Cloudflare):
  *   TELEGRAM_BOT_TOKEN        — токен бота
- *   TELEGRAM_CHAT_ID          — chat_id каналу/чату для заявок
+ *   TELEGRAM_CHAT_ID          — chat_id отримувача(ів) заявок. Можна декілька
+ *                               особистих чатів через кому, напр. "111111,222222"
+ *                               (кожен отримувач має заздалегідь написати /start
+ *                               боту — інакше бот не може написати першим)
  *   SHEETS_WEBAPP_URL         — (опційно) URL Google Apps Script Web App,
  *                               що дублює заявку в Google Sheets
  *                               (див. README.md, розділ "Google Sheets")
@@ -59,19 +62,37 @@ function buildTelegramMessage(lead) {
 }
 
 async function sendToTelegram(env, text) {
+  var chatIds = String(env.TELEGRAM_CHAT_ID || '')
+    .split(',')
+    .map(function (id) { return id.trim(); })
+    .filter(Boolean);
+
   var url = `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`;
-  var res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      chat_id: env.TELEGRAM_CHAT_ID,
-      text: text,
-      parse_mode: 'HTML',
-    }),
-  });
-  if (!res.ok) {
-    var body = await res.text();
-    throw new Error(`Telegram API error ${res.status}: ${body}`);
+  var errors = [];
+
+  for (var i = 0; i < chatIds.length; i++) {
+    var res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatIds[i],
+        text: text,
+        parse_mode: 'HTML',
+      }),
+    });
+    if (!res.ok) {
+      var body = await res.text();
+      errors.push(`chat_id ${chatIds[i]}: ${res.status} ${body}`);
+    }
+  }
+
+  // Якщо хоч одному отримувачу дійшло — вважаємо заявку доставленою.
+  // Падаємо лише якщо ВСІ відправки провалились (інакше кандидат отримає
+  // помилку, хоча заявка вже дійшла до когось з команди).
+  if (errors.length > 0 && errors.length === chatIds.length) {
+    throw new Error(`Telegram API error: ${errors.join(' | ')}`);
+  } else if (errors.length > 0) {
+    console.error('Partial Telegram delivery failure', errors.join(' | '));
   }
 }
 
