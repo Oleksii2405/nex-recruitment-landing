@@ -46,18 +46,12 @@ function isValidPhone(value) {
 
 function buildTelegramMessage(lead) {
   var lines = [
-    '🧭 <b>Нова заявка — Nex Recruitment</b>',
-    `Вакансія: Менеджер з клієнтської підтримки (чат)`,
+    '<b>Нова заявка — Nex Recruitment</b>',
+    '',
     `Ім'я: ${escapeHtml(lead.name || '-')}`,
     `Телефон: ${escapeHtml(lead.phone || '-')}`,
+    `Час: ${escapeHtml(lead.timestamp || new Date().toISOString())}`,
   ];
-  if (lead.utm && Object.keys(lead.utm).length > 0) {
-    lines.push(`UTM: ${escapeHtml(JSON.stringify(lead.utm))}`);
-  }
-  if (lead.source) {
-    lines.push(`Джерело: ${escapeHtml(lead.source)}`);
-  }
-  lines.push(`Час: ${escapeHtml(lead.timestamp || new Date().toISOString())}`);
   return lines.join('\n');
 }
 
