@@ -446,6 +446,10 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero__perks { align-items: center; }
   .hero__perks li { justify-content: center; }
   .hero__cta { align-items: center; }
+  .overview-col { text-align: center; }
+  .check-list { align-items: center; }
+  .check-list li { justify-content: center; }
+  .step { text-align: center; }
 }
 
 @media (max-width: 640px) {
