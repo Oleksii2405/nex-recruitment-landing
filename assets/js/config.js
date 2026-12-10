@@ -21,7 +21,7 @@ window.NEX_CONFIG = {
 
   // --- Форма / інтеграції (TODO: підставити реальні значення перед запуском) ---
   leadEndpoint: 'https://nex-lead.TODO.workers.dev/',
-  metaPixelId: '', // TODO: вписати ID пікселя Meta — поки порожньо, pixel не вантажиться
+  metaPixelId: '1882607899434613',
 
   // --- Регіон вакансії ---
   regionLabel: 'Європа',
