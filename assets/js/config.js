@@ -16,7 +16,7 @@
 window.NEX_CONFIG = {
   // --- Контакти та юридичні дані (TODO: підставити підтверджені дані) ---
   companyLegalName: 'ФОП / ТОВ «NEX Recruitment» (уточнюється)',
-  telegramUrl: 'https://t.me/TODO_nex_recruitment',
+  telegramUrl: 'https://t.me/oldhunteragency',
   privacyPolicyUrl: 'privacy-policy.html',
 
   // --- Форма / інтеграції (TODO: підставити реальні значення перед запуском) ---
