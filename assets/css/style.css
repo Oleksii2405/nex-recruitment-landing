@@ -182,6 +182,9 @@ ul { margin: 0; padding: 0; list-style: none; }
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--c-border);
 }
+@media (max-width: 640px) {
+  .site-header { display: none; }
+}
 .site-header__inner {
   display: flex;
   align-items: center;
@@ -447,8 +450,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   .footer__top { gap: 28px; }
   .sticky-cta { display: block; }
   .brand__word { font-size: 15px; }
-  .hero { padding: 36px 0 56px; }
-  .hero__media { margin: 10px 0; }
+  .hero { padding: 20px 0 48px; }
+  .hero__media { margin: 8px 0; }
   .hero__photo { aspect-ratio: 2/1; }
 }
 
