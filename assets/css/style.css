@@ -446,7 +446,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero__perks { width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
   .hero__cta { align-items: center; }
   .overview-col { text-align: center; }
-  .check-list { width: fit-content; max-width: 100%; margin: 0 auto; }
+  .check-list { max-width: 280px; margin: 0 auto; }
   .step { text-align: center; }
   .form-block__grid > div:first-child { text-align: center; }
   .eyebrow { justify-content: center; }
